@@ -217,6 +217,17 @@ details.more>*:not(summary){margin:0 18px 18px}
 @media(prefers-reduced-motion:reduce){.bring a{transition:none}.bring a:hover{transform:none}}
 .avatar{width:clamp(96px,11vw,132px);height:clamp(96px,11vw,132px);border-radius:50%;object-fit:cover;border:4px solid var(--bg);box-shadow:0 0 0 2px var(--or);margin-bottom:18px;display:block}
 .portrait{width:100%;max-width:380px;border-radius:18px;object-fit:cover;margin-top:20px}
+.ab{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.abl{position:sticky;top:calc(var(--hh,64px) + 24px)}
+.ab .portrait{margin-top:0;max-width:100%;aspect-ratio:3/4}
+.abcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ab .lede{margin:12px 0 22px;font-weight:600}
+.ab p{max-width:68ch}
+.facts{margin:28px 0 0;border-top:2px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-weight:700;font-family:Archivo,sans-serif;font-size:15px}
+.facts dd{margin:0;font-size:15.5px}
+@media(max-width:760px){.ab{grid-template-columns:minmax(0,1fr)}.abl{position:static;max-width:320px}.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
 /* personal site shell */
 .site{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:15}
 .site .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px max(5vw,16px)}
@@ -1273,13 +1284,25 @@ details.more>*:not(summary){margin:0 18px 18px}
 
 <!-- ABOUT -->
 <main class="page" id="about-me">
-  <section class="band"><div class="wrap grid2">
-    <div><h1 style="font-size:clamp(34px,4.6vw,52px)">About me</h1><img class="portrait zoom" src="a/me_portrait.jpg" alt="Portrait of Abdul-Jalal Umar Jarimi in a navy suit"></div>
+  <section class="band"><div class="wrap ab">
+    <div class="abl">
+      <img class="portrait zoom" src="a/me_portrait.jpg" alt="Portrait of Abdul-Jalal Umar Jarimi">
+      <div class="abcta"><a class="btn p" href="#reach-out">Contact me</a><a class="btn s" href="Abdul-Jalal_Umar_CV.pdf" target="_blank" rel="noopener" style="border-color:var(--line);color:var(--ink)">Download CV</a></div>
+    </div>
     <div>
-      <p class="lede" style="margin-top:0">I'm Jalal. I like problems where the answer has to work in someone's hands, not just on a screen.</p>
-      <p>At UT Austin I'm a PhD student in Mechanical Engineering in Dr. Wei Li's lab, developing extrusion processes and tooling for porous PEEK, a polymer used in bone implants. Before that I led a product design team at Vantage Towers in Budapest and graduated as valedictorian in Mechanical Engineering from the Budapest University of Technology and Economics.</p>
-      <p>I grew up in Nigeria pounding yam with my family, which is where the Fufu Pounder came from. Outside the lab I'm active in NSBE at UT Austin, and I'm a Manchester United fan.</p>
-      <p><a class="btn p" href="#reach-out" style="display:inline-flex">Let's talk</a></p>
+      <h1 style="font-size:clamp(34px,4.6vw,52px)">About me</h1>
+      <p class="lede">Mechanical engineer focused on product design, manufacturing processes and simulation.</p>
+      <p>I am a Ph.D. student in Mechanical Engineering at The University of Texas at Austin, in Dr. Wei Li's Nano- and Biomaterials Processing and Manufacturing Lab. My research develops extrusion processes and tooling for porous PEEK, a high-performance polymer for bone implants.</p>
+      <p>Before UT Austin, I led a product design team at Vantage Towers in Budapest, building a 500+ part antenna crown assembly and using FEA and CFD to improve its stability while reducing material. I earned my B.Sc. in Mechanical Engineering from the Budapest University of Technology and Economics, graduating with honours as class valedictorian.</p>
+      <p>I am most effective where design meets production: understanding the requirement, building the part, and proving it works through testing and simulation.</p>
+      <dl class="facts">
+        <div><dt>Education</dt><dd>Ph.D. and M.S. Mechanical Engineering, UT Austin (M.S. expected Dec 2027)<br>B.Sc. Mechanical Engineering, BME Budapest, 2025</dd></div>
+        <div><dt>Focus</dt><dd>Mechanical design, polymer processing, CNC and additive manufacturing, FEA/CFD, design of experiments</dd></div>
+        <div><dt>Recognition</dt><dd>Cockrell School of Engineering Fellowship · Class Valedictorian, BME · Stipendium Hungaricum Scholar</dd></div>
+        <div><dt>Affiliations</dt><dd>National Society of Black Engineers (NSBE) · ASME</dd></div>
+        <div><dt>Languages</dt><dd>English, Hausa, Hungarian (intermediate), German (beginner)</dd></div>
+        <div><dt>Seeking</dt><dd>Summer 2027 internship in mechanical design or manufacturing</dd></div>
+      </dl>
     </div>
   </div></section>
 </main>
