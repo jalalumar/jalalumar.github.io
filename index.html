@@ -229,6 +229,9 @@ details.more>*:not(summary){margin:0 18px 18px}
 .facts dt{font-weight:700;font-family:Archivo,sans-serif;font-size:15px}
 .facts dd{margin:0;font-size:15.5px}
 @media(max-width:760px){.ab{grid-template-columns:minmax(0,1fr)}.abl{position:static;max-width:320px}.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
+ul.dl{margin:0;padding-left:18px}
+ul.dl li{margin:2px 0}
+ul.dl li::marker{color:var(--or)}
 /* personal site shell */
 .site{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:15}
 .site .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px max(5vw,16px)}
@@ -1276,7 +1279,7 @@ details.more>*:not(summary){margin:0 18px 18px}
       <h2>Skills</h2>
       <div class="skills"><span>SolidWorks</span><span>Fusion 360</span><span>Inventor</span><span>Siemens NX</span><span>EdgeCAM</span><span>G-code</span><span>ANSYS</span><span>Abaqus</span><span>SolidWorks Simulation</span><span>Injection molding</span><span>Extrusion</span><span>FDM and DLP printing</span><span>CNC machining</span><span>SEM/EDS</span><span>FTIR</span><span>Mechanical testing</span><span>LabVIEW</span><span>MATLAB</span><span>Python</span><span>DOE</span><span>FMEA</span><span>Root cause analysis</span></div>
       <h2>Honors</h2>
-      <div><div class="ri"><div class="rsub">Class Valedictorian, BME (2025) · Stipendium Hungaricum Scholarship (2021–2025), Excellence Award nominee (2023, 2024) · Federal Scholarship Board Scholar, Nigeria (2021–2025)</div></div></div>
+      <div><ul class="dl"><li>Class Valedictorian, BME (2025)</li><li>Stipendium Hungaricum Scholarship (2021–2025), Excellence Award nominee (2023, 2024)</li><li>Federal Scholarship Board Scholar, Nigeria (2021–2025)</li></ul></div>
       <h2>Languages</h2>
       <div class="skills"><span>English (native)</span><span>Hausa (native)</span><span>Hungarian (intermediate)</span><span>German (beginner)</span></div>
     </div>
@@ -1297,11 +1300,11 @@ details.more>*:not(summary){margin:0 18px 18px}
       <p>Before UT Austin, I led a product design team at Vantage Towers in Budapest, building a 500+ part antenna crown assembly and using FEA and CFD to improve its stability while reducing material. I earned my B.Sc. in Mechanical Engineering from the Budapest University of Technology and Economics, graduating with honors as class valedictorian.</p>
       <p>I am most effective where design meets production: understanding the requirement, building the part, and proving it works through testing and simulation.</p>
       <dl class="facts">
-        <div><dt>Education</dt><dd>Ph.D. and M.S. Mechanical Engineering, UT Austin (M.S. expected Dec 2027)<br>B.Sc. Mechanical Engineering, BME Budapest, 2025</dd></div>
-        <div><dt>Focus</dt><dd>Mechanical design, polymer processing, CNC and additive manufacturing, FEA/CFD, design of experiments</dd></div>
-        <div><dt>Recognition</dt><dd>Cockrell School of Engineering Fellowship · Class Valedictorian, BME · Stipendium Hungaricum Scholar</dd></div>
-        <div><dt>Affiliations</dt><dd>National Society of Black Engineers (NSBE) · ASME</dd></div>
-        <div><dt>Languages</dt><dd>English, Hausa, Hungarian (intermediate), German (beginner)</dd></div>
+        <div><dt>Education</dt><dd><ul class="dl"><li>Ph.D. and M.S. Mechanical Engineering, UT Austin (M.S. expected Dec 2027)</li><li>B.Sc. Mechanical Engineering, BME Budapest, 2025</li></ul></dd></div>
+        <div><dt>Focus</dt><dd><ul class="dl"><li>Mechanical design</li><li>Polymer processing</li><li>CNC and additive manufacturing</li><li>FEA and CFD</li><li>Design of experiments</li></ul></dd></div>
+        <div><dt>Recognition</dt><dd><ul class="dl"><li>Cockrell School of Engineering Fellowship, UT Austin</li><li>Class Valedictorian, BME Budapest</li><li>Stipendium Hungaricum Scholar</li></ul></dd></div>
+        <div><dt>Affiliations</dt><dd><ul class="dl"><li>National Society of Black Engineers (NSBE)</li><li>American Society of Mechanical Engineers (ASME)</li></ul></dd></div>
+        <div><dt>Languages</dt><dd><ul class="dl"><li>English and Hausa (native)</li><li>Hungarian (intermediate)</li><li>German (beginner)</li></ul></dd></div>
         <div><dt>Seeking</dt><dd>Summer 2027 internship in mechanical design or manufacturing</dd></div>
       </dl>
     </div>
