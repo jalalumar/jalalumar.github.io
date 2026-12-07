@@ -111,7 +111,7 @@ tr.win td{background:color-mix(in srgb,var(--or) 14%,transparent)}
 /* concepts */
 .concepts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .cc{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;display:flex;flex-direction:column}
-.cc img{height:110px;width:100%;object-fit:contain;background:#fff;border-radius:8px;margin-bottom:10px}
+.cc img{aspect-ratio:1.45;height:auto;width:100%;object-fit:contain;background:#fff;border-radius:8px;margin-bottom:10px}
 .cc.win{border:2.5px solid var(--or)}
 .cc .sc{font-family:Archivo,sans-serif;font-weight:800;font-size:34px;line-height:1.1;color:var(--mute);margin-top:auto}
 .cc.win .sc{color:var(--ordk)}
@@ -741,13 +741,13 @@ ul.dl li::marker{color:var(--or)}
 <section class="band" id="pugh"><div class="wrap">
   <div class="step"><b>7</b>Concept selection</div>
   <h2>The spring-return lever won the weighted Pugh chart</h2>
-  <p class="lede">Five concepts scored against the traditional mortar on 14 weighted criteria.</p>
+  <p class="lede">Five concepts, each modelled in FreeCAD, scored against the traditional mortar on 14 weighted criteria. <a href="cad/Fufu_Pounder_Concepts_FreeCAD.zip">Download the FreeCAD files</a>.</p>
   <div class="concepts mt">
-    <div class="cc win"><img loading="lazy" decoding="async" src="a/c1.png" alt="Concept 1 sketch: lever pounder"><h3>Lever</h3><div class="small mute">Hand lever, spring return, guide sleeve</div><div class="sc">25</div><div class="tg">Winner</div></div>
-    <div class="cc"><img loading="lazy" decoding="async" src="a/c2.png" alt="Concept 2 sketch: treadle"><h3>Treadle</h3><div class="small mute">Foot pedal beam, like a dhenki</div><div class="sc">20</div><div class="tg">2nd</div></div>
-    <div class="cc"><img loading="lazy" decoding="async" src="a/c4.png" alt="Concept 4 sketch: plunger"><h3>Plunger</h3><div class="small mute">Stand-on base, T-handle</div><div class="sc">16</div><div class="tg">3rd</div></div>
-    <div class="cc"><img loading="lazy" decoding="async" src="a/c5.png" alt="Concept 5 sketch: countertop kit"><h3>Countertop</h3><div class="small mute">Small kit with suction base</div><div class="sc">13</div><div class="tg">Tied 4th</div></div>
-    <div class="cc"><img loading="lazy" decoding="async" src="a/c3.png" alt="Concept 3 sketch: crank"><h3>Crank</h3><div class="small mute">Cam lift and turning bowl</div><div class="sc">13</div><div class="tg">Tied 4th</div></div>
+    <div class="cc win"><img loading="lazy" decoding="async" src="a/c1_fc.jpg" alt="FreeCAD model of concept 1: hand lever with spring return and guide sleeve"><h3>Lever</h3><div class="small mute">Hand lever, spring return, guide sleeve</div><div class="sc">25</div><div class="tg">Winner</div></div>
+    <div class="cc"><img loading="lazy" decoding="async" src="a/c2_fc.jpg" alt="FreeCAD model of concept 2: foot treadle beam on a fulcrum"><h3>Treadle</h3><div class="small mute">Foot pedal beam, like a dhenki</div><div class="sc">20</div><div class="tg">2nd</div></div>
+    <div class="cc"><img loading="lazy" decoding="async" src="a/c3_fc.jpg" alt="FreeCAD model of concept 3: plunger with stand-on base, spring and T-handle"><h3>Plunger</h3><div class="small mute">Stand-on base, T-handle</div><div class="sc">16</div><div class="tg">3rd</div></div>
+    <div class="cc"><img loading="lazy" decoding="async" src="a/c4_fc.jpg" alt="FreeCAD model of concept 4: countertop bowl on a suction base with a hand masher"><h3>Countertop</h3><div class="small mute">Small kit with suction base</div><div class="sc">13</div><div class="tg">Tied 4th</div></div>
+    <div class="cc"><img loading="lazy" decoding="async" src="a/c5_fc.jpg" alt="FreeCAD model of concept 5: crank and cam lifting the pestle over a turntable bowl"><h3>Crank</h3><div class="small mute">Cam lift and turning bowl</div><div class="sc">13</div><div class="tg">Tied 4th</div></div>
   </div>
   <details class="more"><summary>See the full Pugh chart</summary><div class="scroll mt"><table>
     <thead><tr><th>Criterion</th><th class="n">Weight</th><th class="n">Datum</th><th class="n">Lever</th><th class="n">Treadle</th><th class="n">Crank</th><th class="n">Plunger</th><th class="n">Countertop</th></tr></thead>
