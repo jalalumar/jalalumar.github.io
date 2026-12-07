@@ -334,6 +334,20 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
 .cs .pic img{width:100%}
 .cs .cover img{aspect-ratio:4/3;object-fit:cover}
 .cs main{overflow-x:clip}
+.cs .tzsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s;list-style:none;padding:0;margin:12px 0 18px}
+.cs .tzsteps li{counter-increment:s;background:var(--panel);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.4}
+.cs .tzsteps li::before{content:"Step " counter(s);display:block;font:800 13px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ordk);margin-bottom:4px}
+.cs .tzgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cs .tz{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg)}
+.cs .tz h4{font-size:19px;margin-bottom:10px}
+.cs .tzp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+.cs .tzp div{background:var(--panel);border-radius:10px;padding:8px 12px}
+.cs .tzp dt{font:700 12.5px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--ordk)}
+.cs .tzp dd{margin:2px 0 0;font-size:15px;line-height:1.35}
+.cs .tz ul.dl{margin:0}
+.cs .tz ul.dl li{margin-bottom:7px}
+.cs .used{display:inline-block;font:700 11.5px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:#2e8b3e;border-radius:10px;padding:1px 8px;margin-left:4px;vertical-align:1px}
+@media(max-width:760px){.cs .tzsteps,.cs .tzgrid{grid-template-columns:minmax(0,1fr)}}
 .cs .fmtabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:26px;background:var(--panel);border:1px solid var(--line);margin-bottom:18px}
 .cs .fmtabs button{border:0;background:transparent;color:var(--ink);font:600 15.5px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border-radius:22px;cursor:pointer;transition:background .25s,color .25s}
 .cs .fmtabs button:hover{color:var(--ordk)}
@@ -822,7 +836,7 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
         <li><b>Mind map:</b> 69 nodes in 8 branches, from what powers it to noise and cleaning.</li>
         <li><b>6-3-5 / C-Sketch:</b> the seesaw lever, foot pedal and a plate that clicks the bowl round all started here.</li>
         <li><b>Design by analogy:</b> near (dhenki, mochi pounding, potato masher) and distant (pile driver, woodpecker skull, treadle sewing machine).</li>
-        <li><b>TRIZ:</b> lighter pestle vs. strong strikes gave principle 8, counterweight, which became the return spring and band.</li>
+        <li><b>TRIZ:</b> four conflicts from the House of Quality roof, worked through the Appendix C matrix. Principle 8, counterweight, became the return spring and band.</li>
       </ul>
     </div>
     <figure class="rv left"><div class="pic"><img loading="lazy" decoding="async" src="a/mindmap.png" alt="Mind map of the fufu pounder with 8 branches" style="max-height:520px;width:100%;object-fit:contain"></div><figcaption>Mind map, 69 nodes.</figcaption></figure>
@@ -838,15 +852,37 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
       <figure><img loading="lazy" decoding="async" src="a/s635_6.jpg" alt="6-3-5 sheet 6"><figcaption>Sheet 6: lever with foam handle</figcaption></figure>
     </div>
     <div class="galbtn"><button type="button" class="b" id="gp" aria-label="Previous sheets">Previous</button><button type="button" class="b" id="gn" aria-label="Next sheets">Next</button></div>
-    <details class="more rv"><summary>TRIZ conflicts and what they produced</summary><div class="tw"><table>
-      <thead><tr><th>TRIZ conflict</th><th>Principles</th><th>Idea used</th></tr></thead>
-      <tbody>
-        <tr><td>Lighter pestle vs. strong strikes</td><td>8, 10, 18</td><td>Return spring so the user only pushes down</td></tr>
-        <tr><td>Light device vs. staying steady</td><td>26, 39, 1, 40</td><td>A plate you stand on, suction base, base you can fill</td></tr>
-        <tr><td>Strong strikes vs. noise and floor damage</td><td>24, 3, 13, 36</td><td>Rubber pad, and keep the force inside the frame</td></tr>
-        <tr><td>Family batches vs. compact storage</td><td>35, 3</td><td>Nesting cup, removable rim ring</td></tr>
-      </tbody>
-    </table></div></details>
+    <div class="full" id="triz">
+      <h4 class="rv">TRIZ / TIPS: four conflicts from the House of Quality roof</h4>
+      <ol class="tzsteps rv"><li>Find a design conflict in the House of Quality roof</li><li>Translate it into the engineering parameters of Table 10.7</li><li>Look up the principles in the Appendix C matrix (row improves, column gets worse)</li><li>Use the principles from Tables 10.8 and 10.9 to generate ideas</li></ol>
+      <div class="tzgrid">
+      <div class="tz rv">
+        <div class="tag">Conflict 1</div>
+        <h4>Lighter pestle vs. strong strikes</h4>
+        <dl class="tzp"><div><dt>Improve</dt><dd>1. Weight of moving object</dd></div><div><dt>Gets worse</dt><dd>10. Force</dd></div></dl>
+        <p class="small mute">Appendix C, row 1, column 10: principles <b>8, 10, 18, 37</b></p>
+        <ul class="dl small"><li><b>P8 Counterweight:</b> A return spring, later a rubber band, carries the pestle weight so the user only pushes down <span class="used">Built</span></li><li><b>P8 Counterweight:</b> A weight on the lever tail so a light pestle still lands hard</li><li><b>P10 Preliminary action:</b> Cock the lever against the band before each strike so stored energy adds to the push</li><li><b>P18 Mechanical vibrations:</b> A pestle head that vibrates to work the dough with less force</li></ul>
+      </div><div class="tz rv">
+        <div class="tag">Conflict 2</div>
+        <h4>Light device vs. staying steady</h4>
+        <dl class="tzp"><div><dt>Improve</dt><dd>2. Weight of stationary object</dd></div><div><dt>Gets worse</dt><dd>13. Stability of object's composition</dd></div></dl>
+        <p class="small mute">Appendix C, row 2, column 13: principles <b>26, 39, 1, 40</b></p>
+        <ul class="dl small"><li><b>P39 Inert atmosphere (vacuum):</b> A suction base that holds the counter by vacuum</li><li><b>P1 Segmentation:</b> A hollow base the user fills with water or sand, then empties to carry</li><li><b>P40 Composite materials:</b> A thin steel plate with rubber feet: heavy and grippy without being bulky</li><li><b>P26 Copying:</b> A plate the user stands on, so body weight does the job of a heavy base</li></ul>
+      </div><div class="tz rv">
+        <div class="tag">Conflict 3</div>
+        <h4>Strong strikes vs. noise and floor damage</h4>
+        <dl class="tzp"><div><dt>Improve</dt><dd>10. Force</dd></div><div><dt>Gets worse</dt><dd>31. Harmful actions generated by the object</dd></div></dl>
+        <p class="small mute">Appendix C, row 10, column 31: principles <b>13, 3, 36, 24</b></p>
+        <ul class="dl small"><li><b>P24 Go between:</b> Rubber feet between the base and the floor <span class="used">In the beta</span></li><li><b>P13 Opposite solution:</b> Keep the impact inside the frame: the bowl and base take the hit, not the floor</li><li><b>P3 Local quality:</b> A hard pestle head on top, a soft rubber layer under the bowl</li></ul>
+      </div><div class="tz rv">
+        <div class="tag">Conflict 4</div>
+        <h4>Compact storage vs. family batches</h4>
+        <dl class="tzp"><div><dt>Improve</dt><dd>8. Volume of stationary object</dd></div><div><dt>Gets worse</dt><dd>26. Quantity of a substance</dd></div></dl>
+        <p class="small mute">Appendix C, row 8, column 26: principles <b>35, 3</b></p>
+        <ul class="dl small"><li><b>P35 Changing the state:</b> A flexible silicone bowl that folds flat for storage</li><li><b>P3 Local quality:</b> A removable rim ring that adds height only for big batches</li><li><b>P3 Local quality:</b> A bowl that doubles as the storage case for the pestle and band</li></ul>
+      </div>
+      </div>
+    </div>
   </div>
 
   <div class="full" id="pugh">
