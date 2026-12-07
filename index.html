@@ -317,6 +317,7 @@ ul.dl li::marker{color:var(--or)}
 .cs h3{font-size:clamp(22px,2.2vw,27px);margin-bottom:10px}.cs h4{font-family:Archivo,system-ui,sans-serif;font-size:18px;font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
 .cs .back{display:inline-block;margin-bottom:18px;font-weight:600;text-decoration:none}
 .cs .cc img{height:auto}
+nav.sec a.on{background:var(--whov);color:var(--wacc)}
 .cs h1{font-size:clamp(38px,5.6vw,64px);font-weight:800}
 .cs h2{font-size:clamp(30px,4vw,46px);font-weight:800}
 .cs h3{font-size:clamp(22px,2.2vw,27px);font-weight:700;margin-bottom:10px}
@@ -331,6 +332,17 @@ ul.dl li::marker{color:var(--or)}
 .cs .pic{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
 .cs .pic img{width:100%}
 .cs .cover img{aspect-ratio:4/3;object-fit:cover}
+.cs main{overflow-x:clip}
+.cs details.more{margin-top:18px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.cs details.more>summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;gap:10px;padding:0 18px;font-weight:700;color:var(--ordk)}
+.cs details.more>summary::-webkit-details-marker{display:none}
+.cs details.more>summary::before{content:"+";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--or);color:#fff;font-size:17px;line-height:1;transition:transform .3s}
+.cs details.more[open]>summary::before{content:"−";transform:rotate(180deg)}
+.cs details.more>summary:hover,.cs details.more>summary:focus-visible{outline:none;background:var(--panel);border-radius:12px}
+.cs details.more>*:not(summary){margin:0 18px 18px}
+.cs details.more[open]>*:not(summary){animation:fold .35s ease}
+@keyframes fold{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.cs details.more[open]>*:not(summary){animation:none}}
 .cs .title{padding:clamp(40px,6vw,80px) 0 26px}
 .cs .title .kick{font:700 14px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ordk);margin-bottom:14px}
 .cs .title p{font-size:21px;max-width:60ch;margin-top:16px;color:var(--mute)}
@@ -609,6 +621,7 @@ ul.dl li::marker{color:var(--or)}
 
 <!-- FUFU -->
 <main class="page" id="fufu-pounder">
+<nav class="sec" aria-label="Fufu Pounder sections"><div class="scroll"><a href="#highlights">Highlights</a><a href="#mission">Mission</a><a href="#needs">Needfinding</a><a href="#persona">Persona</a><a href="#hoq">House of Quality</a><a href="#function">Function model</a><a href="#ideas">Idea generation</a><a href="#pugh">Pugh chart</a><a href="#prelim">Preliminary prototype</a><a href="#feedback">User feedback</a><a href="#final">Final prototypes</a><a href="#ud">Universal design</a><a href="#beta">Beta plan</a><a href="#future">Future work</a></div></nav>
 <div class="cs">
 
 <div class="col">
@@ -652,6 +665,16 @@ ul.dl li::marker{color:var(--or)}
       <h3>Pounding yam is still done the way it was generations ago</h3>
       <p>In West African homes, pounded yam is made by beating boiled yam in a wooden mortar. One person lifts and drops a heavy pestle while a second turns the dough between strikes. It is tiring, hard on the back, and impossible to do well alone.</p>
       <p><b>My mission:</b> a lever-based mortar and pestle that uses mechanical advantage to cut the force and fatigue of pounding, for home cooks and for students and diaspora communities without a bulky electric machine. It had to be manual, usable by one person, food-safe, and buildable within one semester on a small budget.</p>
+      <details class="more"><summary>Full mission statement</summary><div class="tw"><table class="small">
+        <tr><th>Product</th><td>A lever-based mortar and pestle system that uses mechanical advantage to reduce the force and fatigue required to pound starchy foods such as pounded yam.</td></tr>
+        <tr><th>Goals</th><td>Feasible within a semester, low-cost materials, less arm and shoulder fatigue, shorter pounding time</td></tr>
+        <tr><th>Primary market</th><td>Home cooks preparing traditional West African dishes who pound by hand</td></tr>
+        <tr><th>Secondary market</th><td>International students and diaspora communities without a bulky electric machine; small African and Caribbean restaurants</td></tr>
+        <tr><th>Assumptions</th><td>Manual (not electric), single-person operation, food-safe and durable materials</td></tr>
+        <tr><th>Stakeholders</th><td>User, household members who eat the food, retailers of traditional cookware, design team</td></tr>
+        <tr><th>Creative avenues</th><td>Lever and hinge geometry, pestle head shape, base stability, portability</td></tr>
+        <tr><th>Scope limits</th><td>One-semester timeline, limited prototyping budget, not fully motorized</td></tr>
+      </table></div></details>
     </div>
     <figure class="rv right"><div class="row2"><div class="pic cover"><img loading="lazy" decoding="async" src="a/pound1.jpg" alt="Two people pounding: one lifts the pestle while another turns the food"></div><div class="pic cover"><img loading="lazy" decoding="async" src="a/pound2.jpg" alt="A woman pounding yam in a wooden mortar"></div></div><figcaption>One pounds, one turns. Photos: Wikimedia Commons (CC BY / CC BY-SA), credits below.</figcaption></figure>
   </div>
@@ -676,6 +699,11 @@ ul.dl li::marker{color:var(--or)}
         <li><b>Quality:</b> smooth, stretchy and hot, with no lumps and no wood chips.</li>
         <li><b>Stability and noise:</b> the mortar rolls or shifts, and pounding is loud in shared kitchens.</li>
       </ul>
+      <details class="more"><summary>More from the interviews</summary><div>
+        <div class="pull" style="font-size:19px">"I wish I could get the same result without lifting the pestle so many times."<cite>Prince, Austin</cite></div>
+        <div class="pull" style="font-size:19px">"I have to bend over, and my back starts aching."<cite>Chibuike, Austin</cite></div>
+        <div class="pull" style="font-size:19px;margin-bottom:0">"I want it to work all the yam evenly, including the bits at the sides."<cite>Maryam, US</cite></div>
+      </div></details>
     </div>
     <figure class="rv left"><div class="pic"><img loading="lazy" decoding="async" src="a/pound3.jpg" alt="Observation: a cook pounding yam beside a pot of boiled yam"></div></figure>
   </div>
@@ -686,6 +714,7 @@ ul.dl li::marker{color:var(--or)}
       <h3>31 people told me what matters most</h3>
       <p>I shared a Qualtrics survey on WhatsApp, Instagram and two student group chats (Oct 9–12, 2026). 43 records became 31 valid responses after removing test previews, non-users and failed attention checks: 15 people who make it and 16 who only eat it.</p>
       <p><b>Smooth, lump-free texture</b> (84% very or extremely important) and <b>little arm and shoulder effort</b> (74%) mattered most. Speed mattered least.</p>
+      <details class="more"><summary>Survey method</summary><p class="small">Qualtrics, Oct 9–12, 2026. 43 records reduced to 31 valid after removing 4 test previews, 2 non-users and 6 failed attention checks. Median completion 4.9 minutes. Respondents: 17 women and 14 men; 15 in Nigeria, 12 in the US, 4 elsewhere.</p></details>
     </div>
     <figure class="rv right"><div class="pic"><img loading="lazy" decoding="async" src="a/sv_importance.png" alt="Survey chart: share of respondents rating each need, sorted by mean importance"></div><figcaption>Importance ratings, n = 31.</figcaption></figure>
   </div>
@@ -741,7 +770,10 @@ ul.dl li::marker{color:var(--or)}
         <div class="cstat"><strong>≤ <span class="count" data-to="15">15</span> min</strong><span>to smooth a 1 kg batch</span></div>
         <div class="cstat"><strong>≥ <span class="count" data-to="15">15</span>°</strong><span>bowl turn per stroke</span></div>
       </div>
-      <p class="small mute" style="margin-top:16px">Top-weighted needs (5): low strain, smooth texture. Weighted 4: accurate strikes, stays steady, protects the floor, simple to use, family-size batches, no electricity.</p>
+      <details class="more"><summary>Top 10 weighted customer needs</summary><div class="tw"><table class="small">
+        <thead><tr><th>Customer need</th><th class="n">Weight</th></tr></thead><tbody>
+        <tr><td>Low arm, shoulder, back and knee strain</td><td class="n">5</td></tr><tr><td>Smooth, stretchy, lump-free texture</td><td class="n">5</td></tr><tr><td>Accurate strikes (no missing, bouncing or slipping)</td><td class="n">4</td></tr><tr><td>Stays steady during use</td><td class="n">4</td></tr><tr><td>Protects the floor from impact</td><td class="n">4</td></tr><tr><td>Simple to use without special skill</td><td class="n">4</td></tr><tr><td>Handles small to family-size batches</td><td class="n">4</td></tr><tr><td>Works without electricity</td><td class="n">4</td></tr><tr><td>Turns and mixes food evenly</td><td class="n">3</td></tr><tr><td>Can be done by one person</td><td class="n">3</td></tr>
+      </tbody></table></div></details>
     </div>
     <figure class="rv right"><a href="a/hoq.png" target="_blank" rel="noopener" class="pic" style="display:block"><img loading="lazy" decoding="async" src="a/hoq.png" alt="House of Quality: 24 customer needs against 21 engineering requirements with correlation roof"></a><figcaption>House of Quality, 24 needs × 21 requirements. Open for full size.</figcaption></figure>
   </div>
@@ -794,7 +826,7 @@ ul.dl li::marker{color:var(--or)}
       <figure><img loading="lazy" decoding="async" src="a/s635_6.jpg" alt="6-3-5 sheet 6"><figcaption>Sheet 6: lever with foam handle</figcaption></figure>
     </div>
     <div class="galbtn"><button type="button" class="b" id="gp" aria-label="Previous sheets">Previous</button><button type="button" class="b" id="gn" aria-label="Next sheets">Next</button></div>
-    <div class="tw full rv" style="margin-top:28px"><table>
+    <details class="more rv"><summary>TRIZ conflicts and what they produced</summary><div class="tw"><table>
       <thead><tr><th>TRIZ conflict</th><th>Principles</th><th>Idea used</th></tr></thead>
       <tbody>
         <tr><td>Lighter pestle vs. strong strikes</td><td>8, 10, 18</td><td>Return spring so the user only pushes down</td></tr>
@@ -802,7 +834,7 @@ ul.dl li::marker{color:var(--or)}
         <tr><td>Strong strikes vs. noise and floor damage</td><td>24, 3, 13, 36</td><td>Rubber pad; keep the force inside the frame</td></tr>
         <tr><td>Family batches vs. compact storage</td><td>35, 3</td><td>Nesting cup, removable rim ring</td></tr>
       </tbody>
-    </table></div>
+    </table></div></details>
   </div>
 
   <div class="full" id="pugh">
@@ -822,11 +854,12 @@ ul.dl li::marker{color:var(--or)}
         <div class="pbars" id="f-bars"></div>
         <p style="margin-top:18px">The lever won because the user pushes down at waist height with no bending, the lever multiplies force, a spring lifts the pestle, and a guide keeps every strike centered. The crank scored lowest, but its turning-bowl idea came back after user testing.</p>
       </div>
-      <div class="tw rv right"><table>
+      <div class="rv right"><figure class="pic"><img loading="lazy" decoding="async" src="a/c1_r2.jpg" alt="FreeCAD model of the winning lever concept"></figure><figcaption>The winning concept: hand lever, spring return, guide sleeve.</figcaption></div>
+    </div>
+    <details class="more rv"><summary>Full weighted Pugh chart (14 criteria)</summary><div class="tw"><table>
         <thead><tr><th>Criterion</th><th class="n">Wt</th><th class="n">Lever</th><th class="n">Treadle</th><th class="n">Crank</th><th class="n">Plunger</th><th class="n">Counter</th></tr></thead>
         <tbody id="pughbody"></tbody>
-      </table></div>
-    </div>
+      </table></div></details>
   </div>
 </div></section>
 
@@ -858,14 +891,14 @@ ul.dl li::marker{color:var(--or)}
       <p>In traditional pounding a second person turns the dough. My design left that out, so the pestle would keep hitting the same spot. It matched the survey, where turning the food was one of the two hardest parts.</p>
     </div>
     <div class="rv left">
-      <div class="tw"><table>
+      <details class="more" style="margin-top:0"><summary>User test notes</summary><div class="tw"><table>
         <thead><tr><th>User</th><th>Understood it?</th><th>Suggestion</th></tr></thead>
         <tbody>
           <tr><td>1</td><td>Yes</td><td>Add a way to spread the fufu after each strike</td></tr>
           <tr><td>2</td><td>Yes</td><td>Make the bowl move so strikes hit different parts</td></tr>
           <tr><td>3</td><td>Yes</td><td>Main concern: strikes should spread out</td></tr>
         </tbody>
-      </table></div>
+      </table></div></details>
       <div class="cbox" style="margin-top:18px">
         <h4>Key changes from feedback</h4>
         <ol class="num" style="margin-top:12px">
@@ -922,7 +955,7 @@ ul.dl li::marker{color:var(--or)}
     </div>
   </div>
 
-  <figure class="full rv"><div class="pic"><img loading="lazy" decoding="async" src="a/assembly.png" alt="Assembly steps for the works-like prototype: base, post, ring, bowl, lever, guide, pestle, string and band"></div><figcaption>Assembly sequence.</figcaption></figure>
+  <details class="more rv full"><summary>Assembly sequence</summary><figure><div class="pic"><img loading="lazy" decoding="async" src="a/assembly.png" alt="Assembly steps for the works-like prototype: base, post, ring, bowl, lever, guide, pestle, string and band"></div><figcaption>Base, post, ring, bowl, lever, guide, pestle, string and band.</figcaption></figure></details>
 
   <div class="sub flip atop" id="ud">
     <div class="rv right">
@@ -966,16 +999,15 @@ ul.dl li::marker{color:var(--or)}
     <div class="rv right">
       <div class="pull">Testing a rough prototype early was worth more than another round of scoring.</div>
       <p>The cheap looks-like model found a missing function that the Pugh chart could not. Fixing it took one string and one rubber band, not a new concept.</p>
-      <div class="cbox">
-        <h4>Deliverables</h4>
-        <ul class="dl" style="margin:8px 0 0">
+      <details class="more"><summary>Deliverables</summary>
+        <ul class="dl" style="margin:0 18px 18px 38px">
           <li>Looks-like and works-like 3D-printed prototypes</li>
           <li>Works-like video and mechanism simulation</li>
           <li>House of Quality (24 needs × 21 requirements)</li>
           <li>Before and after function models; FreeCAD concept models</li>
           <li>Beta prototype CAD; final presentation and video</li>
         </ul>
-      </div>
+      </details>
     </div>
   </div>
 
@@ -1420,6 +1452,17 @@ document.querySelectorAll(".cs .rv,#f-bars,.cs .cstat,.cs .cshero").forEach(el=>
 document.querySelectorAll(".cs .count").forEach(c=>{if(!c.closest(".rv,#f-bars,.cstat"))io.observe(c)});
 document.getElementById("f-bars").classList.add("pbars");
 
+// section nav: active link
+const nl=[...document.querySelectorAll("nav.sec a")];
+const ns=nl.map(a=>document.querySelector(a.getAttribute("href")));
+let last=-1;
+const onS2=()=>{
+  if(!document.getElementById("fufu-pounder").classList.contains("show"))return;
+  let cur=-1;ns.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<180)cur=i});
+  nl.forEach((a,i)=>a.classList.toggle("on",i===cur));
+  if(cur!==last&&cur>=0){last=cur;const a=nl[cur],w=a.parentElement;w.scrollTo({left:a.offsetLeft-w.clientWidth/2+a.offsetWidth/2,behavior:"smooth"})}
+};
+addEventListener("scroll",onS2,{passive:true});addEventListener("hashchange",()=>setTimeout(onS2,60));
 }
 </script>
 <script>
