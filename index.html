@@ -334,6 +334,10 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
 .cs .pic img{width:100%}
 .cs .cover img{aspect-ratio:4/3;object-fit:cover}
 .cs main{overflow-x:clip}
+.cs table.pugh .spec{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.cs table.pugh td.dat{color:var(--mute)}
+.cs table.pugh tr.sum td{background:var(--panel)}
+.cs table.pugh tr.sum:first-of-type td,.cs table.pugh tr.sum td{border-bottom:1px solid var(--line)}
 .cs .tzsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s;list-style:none;padding:0;margin:12px 0 18px}
 .cs .tzsteps li{counter-increment:s;background:var(--panel);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.4}
 .cs .tzsteps li::before{content:"Step " counter(s);display:block;font:800 13px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ordk);margin-bottom:4px}
@@ -904,10 +908,14 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
       </div>
       <div class="rv right"><figure class="pic"><img loading="lazy" decoding="async" src="a/c1_r6.jpg" alt="FreeCAD model of the winning lever concept"></figure><figcaption>The winning concept: hand lever, spring return, guide sleeve.</figcaption></div>
     </div>
-    <details class="more rv"><summary>Full weighted Pugh chart (14 criteria)</summary><div class="tw"><table>
-        <thead><tr><th>Criterion</th><th class="n">Wt</th><th class="n">Lever</th><th class="n">Treadle</th><th class="n">Crank</th><th class="n">Plunger</th><th class="n">Counter</th></tr></thead>
+    <details class="more rv" open><summary>Full weighted Pugh chart (14 criteria)</summary><div>
+      <p class="small mute" style="margin:0 0 10px">Criteria come from the customer needs list, weighted 1 to 5. Where a need has an engineering spec in the House of Quality, the spec is shown under it. Datum: the traditional mortar and pestle.</p>
+      <div class="tw"><table class="pugh">
+        <thead><tr><th>Criterion and spec</th><th class="n">Wt</th><th class="n">Datum</th><th class="n">Lever</th><th class="n">Treadle</th><th class="n">Crank</th><th class="n">Plunger</th><th class="n">Counter</th></tr></thead>
         <tbody id="pughbody"></tbody>
-      </table></div></details>
+      </table></div>
+      <p class="small" style="margin:12px 0 0"><b>Decision:</b> the lever goes forward to prototyping. The treadle, in second place, is kept as a future hands free version. The crank's idea of turning the bowl came back after user testing.</p>
+    </div></details>
   </div>
 </div></section>
 
@@ -1467,8 +1475,16 @@ const names=["Lever","Treadle","Crank","Plunger","Countertop"];
 const cls=v=>v==="+"?"pl":v==="−"?"mi":"";
 const tot=[0,0,0,0,0];
 P.forEach(r=>r.slice(2).forEach((v,i)=>{tot[i]+=(v==="+"?1:v==="−"?-1:0)*r[1]}));
-let h=P.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td>${r.slice(2).map(v=>`<td class="n ${cls(v)}">${v}</td>`).join("")}</tr>`).join("");
-h+=`<tr class="win"><td><b>Weighted total</b></td><td></td>${tot.map(t=>`<td class="n"><b>${t}</b></td>`).join("")}</tr>`;
+const SPEC={"Low arm, back and knee strain":"Peak push ≤ 100 N","Smooth texture with no lumps":"1 kg batch smooth in ≤ 15 min","Accurate strikes":"≥ 95% of strikes in the center zone","Low cost (about $50)":"Target price about $50"};
+let h=P.map(r=>`<tr><td>${r[0]}${SPEC[r[0]]?`<span class="spec">${SPEC[r[0]]}</span>`:""}</td><td class="n">${r[1]}</td><td class="n dat">S</td>${r.slice(2).map(v=>`<td class="n ${cls(v)}">${v}</td>`).join("")}</tr>`).join("");
+const cnt=s=>[0,1,2,3,4].map(i=>P.filter(r=>r[2+i]===s).length);
+const pl=cnt("+"),ss=cnt("S"),mn=cnt("−");
+const rank=tot.map(t=>1+tot.filter(x=>x>t).length);
+const go=["Yes","Later","No","No","No"];
+const sumrow=(lab,arr,d,c="")=>`<tr class="sum ${c}"><td><b>${lab}</b></td><td></td><td class="n dat">${d}</td>${arr.map(v=>`<td class="n">${v}</td>`).join("")}</tr>`;
+h+=sumrow("Number of +",pl,0)+sumrow("Number of S",ss,P.length)+sumrow("Number of −",mn,0)+sumrow("Net score (unweighted)",pl.map((v,i)=>v-mn[i]),0);
+h+=`<tr class="win"><td><b>Weighted total</b></td><td></td><td class="n dat"><b>0</b></td>${tot.map(t=>`<td class="n"><b>${t}</b></td>`).join("")}</tr>`;
+h+=sumrow("Rank",rank.map(r=>r===rank[2]&&r===rank[4]?r+" (tie)":r),"")+`<tr class="sum"><td><b>Continue?</b></td><td></td><td class="n dat"></td>${go.map(g=>`<td class="n"><b class="${g==="Yes"?"pl":g==="No"?"mi":""}">${g}</b></td>`).join("")}</tr>`;
 document.getElementById("pughbody").innerHTML=h;
 const mx=Math.max(...tot);
 const order=names.map((n,i)=>[n,tot[i]]).sort((a,b)=>b[1]-a[1]);
