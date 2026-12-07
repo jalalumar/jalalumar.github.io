@@ -334,6 +334,7 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
 .cs .pic img{width:100%}
 .cs .cover img{aspect-ratio:4/3;object-fit:cover}
 .cs main{overflow-x:clip}
+.cs .src{display:block;font-size:12.5px;color:var(--mute);opacity:.85;margin-top:3px;font-style:italic}
 .cs table.pugh .spec{display:block;font-size:13px;color:var(--mute);margin-top:2px}
 .cs table.pugh td.dat{color:var(--mute)}
 .cs table.pugh tr.sum td{background:var(--panel)}
@@ -438,8 +439,11 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
 .cs .cc h4{margin:0}
 .cs .cc .small{line-height:1.35}
 .cs .pbars{display:grid;gap:10px;margin-top:8px}
-.cs .pbar{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:12px;align-items:center;font-weight:600;font-size:16px}
-.cs .pbar i{display:block;height:22px;border-radius:6px;background:color-mix(in srgb,var(--mute) 45%,transparent);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.cs .pbar{display:grid;grid-template-columns:140px minmax(0,1fr) 44px;gap:12px;align-items:center;font-weight:600;font-size:16px}
+.cs .pbar .trk{position:relative;height:22px}
+.cs .pbar .trk::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1.5px solid var(--line)}
+.cs .pbar i{position:absolute;top:0;left:50%;width:50%;height:22px;border-radius:0 6px 6px 0;background:color-mix(in srgb,var(--mute) 45%,transparent);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.cs .pbar i.neg{left:auto;right:50%;border-radius:6px 0 0 6px;transform-origin:100% 50%;background:color-mix(in srgb,#c0392b 40%,transparent)}
 .cs .pbar.w i{background:var(--or)}
 .cs .pbar b{font:800 20px Archivo,sans-serif;text-align:right}
 .cs .pbar.w b{color:var(--ordk)}
@@ -479,7 +483,7 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
 .cs .bb{grid-template-columns:minmax(0,1fr)}
 .cs .bb .in li{justify-content:flex-start;text-align:left}
 .cs .bb .in li .ar{order:2}
-.cs .pbar{grid-template-columns:90px minmax(0,1fr) 36px}
+.cs .pbar{grid-template-columns:104px minmax(0,1fr) 34px;font-size:14.5px}
 .cs table{font-size:13.5px}
 .cs th,.cs td{padding:6px 5px}}
 </style>
@@ -672,12 +676,6 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
     <div><h4>Result &amp; Impact</h4><p>A manual lever pounder with a 1.9× force advantage that also turns its own bowl 15° on every stroke, so one person can pound alone. I built and tested a working 3D printed prototype.</p></div>
     <div><h4>Methods</h4><p>Customer needs interviews, voice of the customer observations, a survey of 31 people, persona, House of Quality, function modeling, mind map, 6-3-5, design by analogy, TRIZ, weighted Pugh chart, user testing, simulation and a universal design review.</p></div>
   </section>
-  <div class="cstats">
-    <div class="cstat rv"><strong><span class="count" data-to="13">13</span> of 15</strong><span>makers have skipped fufu because of the effort</span></div>
-    <div class="cstat rv" style="--d:.08s"><strong><span class="count" data-to="1.9" data-dec="1">1.9</span>×</strong><span>force advantage from the lever</span></div>
-    <div class="cstat rv" style="--d:.16s"><strong><span class="count" data-to="15">15</span>°</strong><span>bowl turn on every stroke</span></div>
-    <div class="cstat rv" style="--d:.24s"><strong><span class="count" data-to="3">3</span> of 3</strong><span>test users understood it without help</span></div>
-  </div>
 </div>
 
 <!-- ============ PHASE 1 ============ -->
@@ -703,15 +701,15 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
         <tr><th>Scope limits</th><td>Must be done in one semester, limited prototyping budget, not fully motorized</td></tr>
       </table></div></details>
     </div>
-    <figure class="rv right"><div class="row2"><div class="pic cover"><img loading="lazy" decoding="async" src="a/pound1.jpg" alt="Two people pounding: one lifts the pestle while another turns the food"></div><div class="pic cover"><img loading="lazy" decoding="async" src="a/pound2.jpg" alt="A woman pounding yam in a wooden mortar"></div></div><figcaption>One pounds, one turns. Photos: Wikimedia Commons (CC BY / CC BY-SA), credits below.</figcaption></figure>
+    <figure class="rv right"><div class="row2"><div class="pic cover"><img loading="lazy" decoding="async" src="a/pound1.jpg" alt="Two people pounding: one lifts the pestle while another turns the food"></div><div class="pic cover"><img loading="lazy" decoding="async" src="a/pound2.jpg" alt="A woman pounding yam in a wooden mortar"></div></div><figcaption>One pounds, one turns.<span class="src">Photos: Wikimedia Commons, CC BY / CC BY-SA. Authors in Image credits.</span></figcaption></figure>
   </div>
 
   <div class="full">
     <h4 class="rv">State of the art</h4>
     <div class="row3">
-      <figure class="rv"><div class="pic cover"><img loading="lazy" decoding="async" src="a/sota1.jpg" alt="Traditional wooden mortar and pestle"></div><figcaption><b>Mortar and pestle.</b> Unchanged for generations. All the effort is the user's.</figcaption></figure>
-      <figure class="rv" style="--d:.1s"><div class="pic cover"><img loading="lazy" decoding="async" src="a/sota2.jpg" alt="Dhenki foot-operated rice pounder"></div><figcaption><b>Dhenki (South Asia).</b> Proves lever pounding works, but not in a household form.</figcaption></figure>
-      <figure class="rv" style="--d:.2s"><div class="pic cover"><img loading="lazy" decoding="async" src="a/sota3.jpg" alt="Electric fufu machine"></div><figcaption><b>Electric fufu machine.</b> Around $300, needs power, hard to take apart.</figcaption></figure>
+      <figure class="rv"><div class="pic cover"><img loading="lazy" decoding="async" src="a/sota1.jpg" alt="Traditional wooden mortar and pestle"></div><figcaption><b>Mortar and pestle.</b> Unchanged for generations. All the effort is the user's.<span class="src">Image: online retail listing.</span></figcaption></figure>
+      <figure class="rv" style="--d:.1s"><div class="pic cover"><img loading="lazy" decoding="async" src="a/sota2.jpg" alt="Dhenki foot-operated rice pounder"></div><figcaption><b>Dhenki (South Asia).</b> Proves lever pounding works, but not in a household form.<span class="src">Image: Wikipedia, "Dhenki".</span></figcaption></figure>
+      <figure class="rv" style="--d:.2s"><div class="pic cover"><img loading="lazy" decoding="async" src="a/sota3.jpg" alt="Electric fufu machine"></div><figcaption><b>Electric fufu machine.</b> Around $300, needs power, hard to take apart.<span class="src">Image: online retail listing.</span></figcaption></figure>
     </div>
   </div>
 
@@ -732,7 +730,7 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
         <div class="pull" style="font-size:19px;margin-bottom:0">"I want it to work all the yam evenly, including the bits at the sides."<cite>Maryam, US</cite></div>
       </div></details>
     </div>
-    <figure class="rv left"><div class="pic"><img loading="lazy" decoding="async" src="a/pound3.jpg" alt="Observation: a cook pounding yam beside a pot of boiled yam"></div></figure>
+    <figure class="rv left"><div class="pic"><img loading="lazy" decoding="async" src="a/pound3.jpg" alt="Observation: a cook pounding yam beside a pot of boiled yam"></div><figcaption>A cook pounding yam beside the pot.<span class="src">Photo: Wikimedia Commons, CC BY / CC BY-SA. Author in Image credits.</span></figcaption></figure>
   </div>
 
   <div class="sub">
@@ -760,7 +758,7 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
       <p class="mute small"><b>Frustrations:</b> tired arms and back, a pestle that misses or bounces, a mortar that rolls, and wood chips in the food. <b>Scenario:</b> his siblings are out and the yam is getting cold.</p>
     </div>
     <div class="cbox rv left">
-      <div class="persona"><img loading="lazy" decoding="async" src="a/persona.jpg" alt="Persona photo for Chidi"><div><h4>Chidi, 24</h4><div class="mute small">Student in Ikeja, Lagos. Single.</div></div></div>
+      <div class="persona"><img loading="lazy" decoding="async" src="a/persona.jpg" alt="Persona photo for Chidi"><div><h4>Chidi, 24</h4><div class="mute small">Student in Ikeja, Lagos. Single.</div><div class="src">Photo: the author, used as a stand in.</div></div></div>
       <table class="small">
         <tr><th>Values</th><td>Real yam pounded by hand. Instant flour is not the same.</td></tr>
         <tr><th>Behavior</th><td>Pounds standing, takes turns with siblings, wets the pestle so food does not stick</td></tr>
@@ -892,26 +890,26 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
   <div class="full" id="pugh">
     <div class="tag rv">Concept selection</div>
     <h3 class="rv">The lever with a return spring won the weighted Pugh chart</h3>
-    <p class="rv" style="max-width:66ch">I modeled each concept in FreeCAD and scored all five against the traditional mortar on 14 criteria from the needs list, multiplying each +, S or − by the need weight.</p>
+    <p class="rv" style="max-width:66ch">I modeled each concept in FreeCAD and scored them on 14 criteria from the needs list, using the plunger concept as the datum. Each +, S or − is multiplied by the need weight.</p>
     <div class="concepts">
       <div class="cc win rv"><img loading="lazy" decoding="async" src="a/c1_r6.jpg" alt="FreeCAD model of concept 1: hand lever with spring return and guide sleeve"><h4>Lever</h4><div class="small mute">Hand lever, spring return, guide sleeve</div></div>
       <div class="cc rv" style="--d:.08s"><img loading="lazy" decoding="async" src="a/c2_r2.jpg" alt="FreeCAD model of concept 2: foot treadle beam on a fulcrum"><h4>Treadle</h4><div class="small mute">Foot pedal beam, like a dhenki</div></div>
-      <div class="cc rv" style="--d:.16s"><img loading="lazy" decoding="async" src="a/c3_r3.jpg" alt="FreeCAD model of concept 3: plunger with stand-on base, spring and T-handle"><h4>Plunger</h4><div class="small mute">Base you stand on, T handle</div></div>
+      <div class="cc rv" style="--d:.16s"><img loading="lazy" decoding="async" src="a/c3_r3.jpg" alt="FreeCAD model of concept 3: plunger with stand-on base, spring and T-handle"><h4>Plunger</h4><div class="small mute">Base you stand on, T handle. Pugh datum.</div></div>
       <div class="cc rv" style="--d:.24s"><img loading="lazy" decoding="async" src="a/c4_r3.jpg" alt="FreeCAD model of concept 4: countertop bowl on a suction base with a hand pestle"><h4>Countertop</h4><div class="small mute">Small kit with suction base</div></div>
       <div class="cc rv" style="--d:.32s"><img loading="lazy" decoding="async" src="a/c5_r2.jpg" alt="FreeCAD model of concept 5: crank and cam lifting the pestle over a turntable bowl"><h4>Crank</h4><div class="small mute">Cam lift and turning bowl</div></div>
     </div>
     <div class="sub atop" style="margin-top:36px">
       <div class="rv left">
-        <h4>Weighted score (datum = 0)</h4>
+        <h4>Weighted score against the plunger (datum = 0)</h4>
         <div class="pbars" id="f-bars"></div>
-        <p style="margin-top:18px">The lever won because the user pushes down at waist height with no bending, the lever multiplies force, a spring lifts the pestle, and a guide keeps every strike centered. The crank scored lowest, but its idea of turning the bowl came back after user testing.</p>
+        <p style="margin-top:18px">The lever won because the user pushes down at waist height with no bending, the lever multiplies force, a spring lifts the pestle, and a guide keeps every strike centered. The crank ranked fourth, but its idea of turning the bowl came back after user testing.</p>
       </div>
       <div class="rv right"><figure class="pic"><img loading="lazy" decoding="async" src="a/c1_r6.jpg" alt="FreeCAD model of the winning lever concept"></figure><figcaption>The winning concept: hand lever, spring return, guide sleeve.</figcaption></div>
     </div>
     <details class="more rv" open><summary>Full weighted Pugh chart (14 criteria)</summary><div>
-      <p class="small mute" style="margin:0 0 10px">Criteria come from the customer needs list, weighted 1 to 5. Where a need has an engineering spec in the House of Quality, the spec is shown under it. Datum: the traditional mortar and pestle.</p>
+      <p class="small mute" style="margin:0 0 10px">Criteria come from the customer needs list, weighted 1 to 5. Where a need has an engineering spec in the House of Quality, the spec is shown under it. Datum: the plunger concept. Every other concept is scored better (+), the same (S) or worse (−) than the plunger.</p>
       <div class="tw"><table class="pugh">
-        <thead><tr><th>Criterion and spec</th><th class="n">Wt</th><th class="n">Datum</th><th class="n">Lever</th><th class="n">Treadle</th><th class="n">Crank</th><th class="n">Plunger</th><th class="n">Counter</th></tr></thead>
+        <thead><tr><th>Criterion and spec</th><th class="n">Wt</th><th class="n">Plunger<br><span class="spec">datum</span></th><th class="n">Lever</th><th class="n">Treadle</th><th class="n">Crank</th><th class="n">Counter</th></tr></thead>
         <tbody id="pughbody"></tbody>
       </table></div>
       <p class="small" style="margin:12px 0 0"><b>Decision:</b> the lever goes forward to prototyping. The treadle, in second place, is kept as a future hands free version. The crank's idea of turning the bowl came back after user testing.</p>
@@ -1475,19 +1473,23 @@ const cls=v=>v==="+"?"pl":v==="−"?"mi":"";
 const tot=[0,0,0,0,0];
 P.forEach(r=>r.slice(2).forEach((v,i)=>{tot[i]+=(v==="+"?1:v==="−"?-1:0)*r[1]}));
 const SPEC={"Low arm, back and knee strain":"Peak push ≤ 100 N","Smooth texture with no lumps":"1 kg batch smooth in ≤ 15 min","Accurate strikes":"≥ 95% of strikes in the center zone","Low cost (about $50)":"Target price about $50"};
-let h=P.map(r=>`<tr><td>${r[0]}${SPEC[r[0]]?`<span class="spec">${SPEC[r[0]]}</span>`:""}</td><td class="n">${r[1]}</td><td class="n dat">S</td>${r.slice(2).map(v=>`<td class="n ${cls(v)}">${v}</td>`).join("")}</tr>`).join("");
-const cnt=s=>[0,1,2,3,4].map(i=>P.filter(r=>r[2+i]===s).length);
+const D=3, ORD=[0,1,2,4];
+const val={"+":1,"S":0,"−":-1}, sym=x=>x>0?"+":x<0?"−":"S";
+const R=P.map(r=>ORD.map(i=>sym(val[r[2+i]]-val[r[2+D]])));
+const rt=ORD.map((_,k)=>R.reduce((s,row,j)=>s+val[row[k]]*P[j][1],0));
+let h=P.map((r,j)=>`<tr><td>${r[0]}${SPEC[r[0]]?`<span class="spec">${SPEC[r[0]]}</span>`:""}</td><td class="n">${r[1]}</td><td class="n dat">S</td>${R[j].map(v=>`<td class="n ${cls(v)}">${v}</td>`).join("")}</tr>`).join("");
+const cnt=s=>ORD.map((_,k)=>R.filter(row=>row[k]===s).length);
 const pl=cnt("+"),ss=cnt("S"),mn=cnt("−");
-const rank=tot.map(t=>1+tot.filter(x=>x>t).length);
-const go=["Yes","Later","No","No","No"];
-const sumrow=(lab,arr,d,c="")=>`<tr class="sum ${c}"><td><b>${lab}</b></td><td></td><td class="n dat">${d}</td>${arr.map(v=>`<td class="n">${v}</td>`).join("")}</tr>`;
-h+=sumrow("Number of +",pl,0)+sumrow("Number of S",ss,P.length)+sumrow("Number of −",mn,0)+sumrow("Net score (unweighted)",pl.map((v,i)=>v-mn[i]),0);
-h+=`<tr class="win"><td><b>Weighted total</b></td><td></td><td class="n dat"><b>0</b></td>${tot.map(t=>`<td class="n"><b>${t}</b></td>`).join("")}</tr>`;
-h+=sumrow("Rank",rank.map(r=>r===rank[2]&&r===rank[4]?r+" (tie)":r),"")+`<tr class="sum"><td><b>Continue?</b></td><td></td><td class="n dat"></td>${go.map(g=>`<td class="n"><b class="${g==="Yes"?"pl":g==="No"?"mi":""}">${g}</b></td>`).join("")}</tr>`;
+const all=[0,...rt];
+const rank=all.map(t=>1+all.filter(x=>x>t).length);
+const sumrow=(lab,arr,d)=>`<tr class="sum"><td><b>${lab}</b></td><td></td><td class="n dat">${d}</td>${arr.map(v=>`<td class="n">${v}</td>`).join("")}</tr>`;
+h+=sumrow("Number of +",pl,"")+sumrow("Number of S",ss,"")+sumrow("Number of −",mn,"")+sumrow("Net score (unweighted)",pl.map((v,i)=>v-mn[i]),0);
+h+=`<tr class="win"><td><b>Weighted total</b></td><td></td><td class="n dat"><b>0</b></td>${rt.map(x=>`<td class="n"><b>${x}</b></td>`).join("")}</tr>`;
+h+=sumrow("Rank",rank.slice(1),rank[0]);
 document.getElementById("pughbody").innerHTML=h;
-const mx=Math.max(...tot);
-const order=names.map((n,i)=>[n,tot[i]]).sort((a,b)=>b[1]-a[1]);
-document.getElementById("f-bars").innerHTML=order.map(([n,t],k)=>`<div class="pbar${k===0?" w":""}"><span>${n}</span><i style="--v:${(t/mx).toFixed(3)};transition-delay:${k*0.12}s"></i><b class="count" data-to="${t}">${t}</b></div>`).join("");
+const bn=[...ORD.map((i,k)=>[names[i],rt[k]]),["Plunger (datum)",0]].sort((x,y)=>y[1]-x[1]);
+const mx=Math.max(...bn.map(x=>Math.abs(x[1])));
+document.getElementById("f-bars").innerHTML=bn.map(([n,s],k)=>`<div class="pbar${k===0?" w":""}"><span>${n}</span><div class="trk"><i class="${s<0?"neg":""}" style="--v:${(Math.abs(s)/mx).toFixed(3)};transition-delay:${k*0.12}s"></i></div><b class="count" data-to="${s}">${s}</b></div>`).join("");
 
 // function model before/after switch
 const ft=[...document.querySelectorAll(".fmtabs button")];
