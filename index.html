@@ -664,12 +664,12 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
     <div class="rv"><dt>Organization</dt><dd>ME 392M Engineering Design, UT Austin (Dr. Anastasia Schauer)</dd></div>
     <div class="rv" style="--d:.08s"><dt>Role</dt><dd>Designer: research, concepts, CAD, prototyping and testing</dd></div>
     <div class="rv" style="--d:.16s"><dt>Timeline</dt><dd>Aug to Dec 2026</dd></div>
-    <div class="rv" style="--d:.24s"><dt>Tools</dt><dd>Qualtrics, House of Quality, FreeCAD, OrcaSlicer, Bambu Lab P1P (PETG)</dd></div>
+    <div class="rv" style="--d:.24s"><dt>Tools</dt><dd>Qualtrics, House of Quality, FreeCAD, 3D printing</dd></div>
   </dl>
 
   <section class="chl rv" id="highlights">
     <div><h4>Challenge</h4><p>Pounding yam by hand is exhausting, and it needs a second person to turn the dough between strikes. 13 of the 15 people I surveyed who make it have skipped cooking it because of the effort. People living alone, like students abroad, lose that helper entirely.</p></div>
-    <div><h4>Result &amp; Impact</h4><p>A manual lever pounder with a 1.9× force advantage that also turns its own bowl 15° on every stroke, so one person can pound alone. I printed a working 60% prototype in 3 h 45 min from 69 g of PETG, with no bolts.</p></div>
+    <div><h4>Result &amp; Impact</h4><p>A manual lever pounder with a 1.9× force advantage that also turns its own bowl 15° on every stroke, so one person can pound alone. I built and tested a working 3D printed prototype.</p></div>
     <div><h4>Methods</h4><p>Customer needs interviews, voice of the customer observations, a survey of 31 people, persona, House of Quality, function modeling, mind map, 6-3-5, design by analogy, TRIZ, weighted Pugh chart, user testing, simulation and a universal design review.</p></div>
   </section>
   <div class="cstats">
@@ -741,7 +741,7 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
       <h3>31 people told me what matters most</h3>
       <p>I shared a Qualtrics survey on WhatsApp, Instagram and two student group chats (Oct 9 to 12, 2026). 43 records became 31 valid responses after removing test previews, people who never eat it and failed attention checks: 15 people who make it and 16 who only eat it.</p>
       <p><b>Smooth texture with no lumps</b> (84% very or extremely important) and <b>little arm and shoulder effort</b> (74%) mattered most. Speed mattered least.</p>
-      <details class="more"><summary>Survey method</summary><p class="small">Qualtrics, Oct 9 to 12, 2026. 43 records reduced to 31 valid after removing 4 test previews, 2 people who never eat it and 6 failed attention checks. Median completion 4.9 minutes. Respondents: 17 women and 14 men. 15 in Nigeria, 12 in the US, 4 elsewhere.</p></details>
+      <details class="more"><summary>Survey method</summary><p class="small">Qualtrics, Oct 9 to 12, 2026. 43 records reduced to 31 valid after removing 4 test previews, 2 people who never eat it and 6 failed attention checks. Respondents: 17 women and 14 men. 15 in Nigeria, 12 in the US, 4 elsewhere.</p></details>
     </div>
     <figure class="rv right"><div class="pic"><img loading="lazy" decoding="async" src="a/sv_importance.png" alt="Survey chart: share of respondents rating each need, sorted by mean importance"></div><figcaption>Importance ratings, n = 31.</figcaption></figure>
   </div>
@@ -929,7 +929,7 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
     <div class="rv left">
       <div class="tag">Preliminary prototype</div>
       <h3>A looks-like model printed in one piece</h3>
-      <p>I printed a smaller scale model of the winning lever concept as one solid piece in PETG on a Bambu Lab P1P. It shows the base and bowl, the two post tower, the lever and handle, the guide arm that keeps the pestle over the bowl, and the return spring.</p>
+      <p>I printed a smaller scale model of the winning lever concept as one solid piece. It shows the base and bowl, the two post tower, the lever and handle, the guide arm that keeps the pestle over the bowl, and the return spring.</p>
       <figure class="pic" style="margin-top:8px"><img loading="lazy" decoding="async" src="a/ll_model3.jpg" alt="Labelled FreeCAD model of the lever concept: pivot, tower, guide sleeve, pestle head, removable bowl, handle at waist height, lever arm, return spring, base plate and rubber feet"></figure>
       <figcaption>The concept the print was based on, modeled in FreeCAD.</figcaption>
     </div>
@@ -958,7 +958,7 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
       <div class="cbox" style="margin-top:18px">
         <h4>Key changes from feedback</h4>
         <ol class="num" style="margin-top:12px">
-          <li><div><b>Turn the bowl on every stroke:</b> a string from the lever tail drives a ring under a bowl with 48 teeth.</div></li>
+          <li><div><b>Turn the bowl on every stroke:</b> a string from the lever tail drives a ring under a toothed bowl.</div></li>
           <li><div><b>Stop the bowl slipping back</b> between strokes with a fixed holding pawl.</div></li>
           <li><div><b>Swap the printed spring for a rubber band,</b> since the thin spring printed rough at this scale.</div></li>
         </ol>
@@ -980,10 +980,9 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
       <ol class="num">
         <li><div><b>Push the handle.</b> The lever drives the pestle straight down through the guide.</div></li>
         <li><div><b>The lever tail rises</b> and pulls a string that turns the red drive ring.</div></li>
-        <li><div><b>A flexible pawl</b> steps the bowl round 15° on its 48 teeth, so the next strike lands on fresh dough.</div></li>
+        <li><div><b>A flexible pawl</b> steps the bowl round 15°, so the next strike lands on fresh dough.</div></li>
         <li><div><b>Let go.</b> A rubber band resets the ring and lifts the lever. A holding pawl stops the bowl turning back.</div></li>
       </ol>
-      <p class="mute small" style="margin-top:16px">Printed at 60% scale in PETG: 3 h 45 min, 69 g of filament, no bolts: printed pins, one string and one band.</p>
     </div>
     <figure class="rv right"><div class="vid"><video src="a/works_like.mp4" poster="a/wl_poster.jpg" controls playsinline muted preload="metadata" aria-label="Video of the printed works-like prototype pounding and turning the bowl"></video></div><figcaption>The printed works-like prototype in action.</figcaption></figure>
   </div>
@@ -991,8 +990,8 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
   <div class="sub flip">
     <div class="rv right">
       <div class="tag">Checking the numbers</div>
-      <h3>About 190 N on the pestle from a 100 N push</h3>
-      <p>At the 100 N push limit from the House of Quality, the 1.9× lever puts about 190 N on the pestle (before friction). At 15° per stroke the bowl makes a full turn every 24 strokes, so strikes spread around the bowl instead of hitting one spot.</p>
+      <h3>Design estimates before testing on real yam</h3>
+      <p>The lever gives the pestle about 1.9 times the user's push, before friction. At 15° per stroke the bowl makes a full turn every 24 strokes, so strikes spread around the bowl instead of hitting one spot.</p>
       <p>Before printing, I animated the full assembly through the stroke. Strike marks build up around the bowl as it steps, which shows the turning solves the "same spot" problem. Measuring these on real yam is the first beta test.</p>
     </div>
     <figure class="rv left"><div class="vid"><video src="a/simulation.mp4" poster="a/sim_poster.jpg" controls playsinline muted preload="metadata" aria-label="Simulation video of the lever pounder stepping the bowl each stroke"></video></div><figcaption>Mechanism simulation.</figcaption></figure>
@@ -1002,7 +1001,7 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
     <div class="rv left">
       <div class="tag">Looks-like prototype</div>
       <h3>Users understood the form without any explanation</h3>
-      <p>The looks-like print is the industrial design model. It shows the proportions, the handle at waist height and the guide arm. The CAD detail shows the drive ring and the 48 teeth on the bowl that the works-like model added.</p>
+      <p>The looks-like print is the industrial design model. It shows the proportions, the handle at waist height and the guide arm. The CAD detail shows the drive ring and toothed bowl that the works-like model added.</p>
       <figure class="pic" style="margin-top:8px"><img loading="lazy" decoding="async" src="a/ratchet.jpg" alt="CAD close-up of the drive ring and ratchet teeth under the bowl"></figure>
     </div>
     <div class="row2 rv right">
@@ -1027,16 +1026,16 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
     </div>
     <div class="rv left" id="beta">
       <div class="tag">Beta prototype plan</div>
-      <figure class="pic"><img loading="lazy" decoding="async" src="a/beta_cad.jpg" alt="Labelled beta prototype CAD: height-adjustable post, waist-height handle, HDPE pestle head, 8-tooth bowl, drive ring and string, rubber feet"></figure>
+      <figure class="pic"><img loading="lazy" decoding="async" src="a/beta_cad.jpg" alt="Labelled beta prototype CAD: height-adjustable post, waist-height handle, HDPE pestle head, toothed bowl, drive ring and string, rubber feet"></figure>
       <figcaption>Beta CAD, built on the works-like model.</figcaption>
     </div>
   </div>
   <div class="full">
-    <h3 class="rv">From a 60% print to a full size kitchen tool</h3>
+    <h3 class="rv">From a scale print to a full size kitchen tool</h3>
     <div class="take">
       <div class="rv"><b>1</b><h4>Full scale and safe for food</h4><p class="small">HDPE pestle head (no wood chips) and rubber feet to protect the floor and cut noise.</p></div>
-      <div class="rv" style="--d:.1s"><b>2</b><h4>45° per stroke</h4><p class="small">A bowl with 8 teeth turns the dough faster and more evenly (requirement 20).</p></div>
-      <div class="rv" style="--d:.2s"><b>3</b><h4>Adjustable post height</h4><p class="small">5 pin positions for shorter or seated users (universal design principle 7, requirement 21).</p></div>
+      <div class="rv" style="--d:.1s"><b>2</b><h4>More turn per stroke</h4><p class="small">Fewer, larger teeth turn the bowl further each stroke, so the dough is worked more evenly (requirement 20).</p></div>
+      <div class="rv" style="--d:.2s"><b>3</b><h4>Adjustable post height</h4><p class="small">Pin positions for shorter or seated users (universal design principle 7, requirement 21).</p></div>
     </div>
   </div>
 
