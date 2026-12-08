@@ -334,6 +334,9 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
 .cs .pic img{width:100%}
 .cs .cover img{aspect-ratio:4/3;object-fit:cover}
 .cs main{overflow-x:clip}
+.cs table.ch th:first-child,.cs table.ch td:first-child{width:45%}
+.cs table.pm{max-width:720px}
+.cs table.pm td,.cs table.pm th{padding:9px 12px}
 .cs .src{display:block;font-size:12.5px;color:var(--mute);opacity:.85;margin-top:3px;font-style:italic}
 .cs table.pugh .spec{display:block;font-size:13px;color:var(--mute);margin-top:2px}
 .cs table.pugh td.dat{color:var(--mute)}
@@ -800,7 +803,7 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
         <tr><td>Low arm, shoulder, back and knee strain</td><td class="n">5</td></tr><tr><td>Smooth, stretchy texture with no lumps</td><td class="n">5</td></tr><tr><td>Accurate strikes (no missing, bouncing or slipping)</td><td class="n">4</td></tr><tr><td>Stays steady during use</td><td class="n">4</td></tr><tr><td>Protects the floor from impact</td><td class="n">4</td></tr><tr><td>Simple to use without special skill</td><td class="n">4</td></tr><tr><td>Handles small to family size batches</td><td class="n">4</td></tr><tr><td>Works without electricity</td><td class="n">4</td></tr><tr><td>Turns and mixes food evenly</td><td class="n">3</td></tr><tr><td>Can be done by one person</td><td class="n">3</td></tr>
       </tbody></table></div></details>
     </div>
-    <figure class="rv right"><a href="a/hoq.png" target="_blank" rel="noopener" class="pic" style="display:block"><img loading="lazy" decoding="async" src="a/hoq.png" alt="House of Quality: 24 customer needs against 21 engineering requirements with correlation roof"></a><figcaption>House of Quality, 24 needs × 21 requirements. Open for full size.</figcaption></figure>
+    <figure class="rv right"><a href="a/hoq.png" target="_blank" rel="noopener" class="pic" style="display:block"><img loading="lazy" decoding="async" src="a/hoq.png" alt="House of Quality: 24 customer needs against 21 engineering requirements with correlation roof"></a><figcaption>House of Quality, 24 needs × 21 requirements. Open for full size.</figcaption><p class="small" style="margin-top:8px"><a href="files/Fufu_Pounder_House_of_Quality.xlsx" download>Download the full House of Quality (.xlsx)</a></p></figure>
   </div>
 
   <div class="full" id="function">
@@ -890,7 +893,7 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
   <div class="full" id="pugh">
     <div class="tag rv">Concept selection</div>
     <h3 class="rv">The lever with a return spring won the weighted Pugh chart</h3>
-    <p class="rv" style="max-width:66ch">I modeled each concept in FreeCAD and scored them on 14 criteria from the needs list, using the plunger concept as the datum. Each +, S or − is multiplied by the need weight.</p>
+    <p class="rv" style="max-width:66ch">I modeled each concept in FreeCAD and scored them on 14 criteria from the needs list, using the plunger concept as the datum. Each +, S or − is multiplied by the need weight. <a href="cad/Fufu_Pounder_Concepts_FreeCAD.zip" download>Download the FreeCAD models (.zip)</a></p>
     <div class="concepts">
       <div class="cc win rv"><img loading="lazy" decoding="async" src="a/c1_r6.jpg" alt="FreeCAD model of concept 1: hand lever with spring return and guide sleeve"><h4>Lever</h4><div class="small mute">Hand lever, spring return, guide sleeve</div></div>
       <div class="cc rv" style="--d:.08s"><img loading="lazy" decoding="async" src="a/c2_r2.jpg" alt="FreeCAD model of concept 2: foot treadle beam on a fulcrum"><h4>Treadle</h4><div class="small mute">Foot pedal beam, like a dhenki</div></div>
@@ -955,11 +958,15 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
       </table></div></details>
       <div class="cbox" style="margin-top:18px">
         <h4>Key changes from feedback</h4>
-        <ol class="num" style="margin-top:12px">
-          <li><div><b>Turn the bowl on every stroke:</b> a string from the lever tail drives a ring under a toothed bowl.</div></li>
-          <li><div><b>Stop the bowl slipping back</b> between strokes with a fixed holding pawl.</div></li>
-          <li><div><b>Swap the printed spring for a rubber band,</b> since the thin spring printed rough at this scale.</div></li>
-        </ol>
+        <div class="tw"><table class="small ch">
+          <thead><tr><th>What users said</th><th>What I changed</th></tr></thead>
+          <tbody>
+            <tr><td>Add a way to spread the fufu after each strike (user 1)</td><td>The bowl now turns 15° on every stroke: a string from the lever tail drives a ring under a toothed bowl</td></tr>
+            <tr><td>Make the bowl move so strikes hit different parts (user 2)</td><td>A holding pawl stops the bowl turning back, so each strike lands on fresh dough</td></tr>
+            <tr><td>Strikes should spread out (user 3)</td><td>Added requirement 20 to the House of Quality: bowl rotation of at least 15° per stroke</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small mute" style="margin:10px 0 0">One change came from the build, not from users: a rubber band replaced the printed spring, which printed rough at this scale.</p>
       </div>
     </div>
   </div>
@@ -1037,12 +1044,21 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
     </div>
   </div>
 
+  <div class="full" id="passmarks">
+    <h3 class="rv">Pass marks for the beta</h3>
+    <p class="rv" style="max-width:70ch">The beta has to meet the House of Quality targets. These are the eight highest ranked requirements, plus the handle height that the universal design review added.</p>
+    <div class="tw rv"><table class="pm">
+      <thead><tr><th class="n">HoQ rank</th><th>Requirement</th><th class="n">Pass mark</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Peak user force per stroke</td><td class="n"><b>≤ 100 N</b></td></tr><tr><td class="n">2</td><td>Time to smooth a 1 kg batch</td><td class="n"><b>≤ 15 min</b></td></tr><tr><td class="n">3</td><td>Bowl rotation per stroke</td><td class="n"><b>≥ 15°</b></td></tr><tr><td class="n">4</td><td>Strikes landing in the center zone</td><td class="n"><b>≥ 95%</b></td></tr><tr><td class="n">5</td><td>Food stuck or lost</td><td class="n"><b>≤ 2% of mass</b></td></tr><tr><td class="n">6</td><td>Impact energy per strike</td><td class="n"><b>≥ 20 J</b></td></tr><tr><td class="n">7</td><td>Lumps over 5 mm per 100 g</td><td class="n"><b>0</b></td></tr><tr><td class="n">8</td><td>Peak force into the floor per strike</td><td class="n"><b>≤ 300 N</b></td></tr><tr><td class="n">11 (tie)</td><td>Handle height adjustment range</td><td class="n"><b>≥ 15 cm</b></td></tr></tbody>
+    </table></div>
+  </div>
+
   <div class="sub atop" id="future">
     <div class="rv left">
       <div class="tag">Future work</div>
       <h3>What comes next</h3>
       <ul class="dl">
-        <li>Verify the targets on the beta: peak force ≤ 100 N, a 1 kg batch smooth in ≤ 15 minutes, ≥ 95% of strikes in the center zone.</li>
+        <li>Test the beta against the pass marks above, starting with peak force, time to smooth a 1 kg batch and bowl rotation.</li>
         <li>Test with home cooks from the survey group, including an older user, on real boiled yam, against a traditional mortar.</li>
         <li>Check food safety and cleaning: a bowl that can go in the dishwasher, sealed joints, no food trapped in the ratchet.</li>
         <li>Cost the beta against the $50 target and look at a compact folding version.</li>
