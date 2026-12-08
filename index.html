@@ -490,6 +490,27 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
 .cs .pbar{grid-template-columns:104px minmax(0,1fr) 34px;font-size:14.5px}
 .cs table{font-size:13.5px}
 .cs th,.cs td{padding:6px 5px}}
+.cs .bb2{grid-template-columns:minmax(0,1fr) minmax(150px,200px) minmax(0,1fr);align-items:stretch}
+.cs .bb2 .side{display:grid;gap:12px;align-content:center}
+.cs .bb2 .grp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+.cs .bb2 .grp:first-child{border-top:0;padding-top:0}
+.cs .bb2 .gl{font:800 11.5px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);writing-mode:vertical-rl;transform:rotate(180deg)}
+.cs .bb2 .in .gl{order:0}
+.cs .bb2 ul{gap:8px}
+.cs .bb2 li{gap:8px;flex-wrap:nowrap}
+.cs .bb2 li small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.cs .bb2 .in li{display:grid;grid-template-columns:minmax(0,1fr) 44px;text-align:right}
+.cs .bb2 .in li small{grid-column:1}
+.cs .bb2 .in li .ar{grid-column:2;grid-row:1/span 2}
+.cs .bb2 .out li{display:grid;grid-template-columns:44px minmax(0,1fr)}
+.cs .bb2 .out li .ar{grid-row:1/span 2}
+.cs .bb2 .bbx{display:grid;place-items:center}
+.cs .bb2 .ar:not(.e):not(.s),.cs .key .ar:not(.e):not(.s){border-top-color:#1f4e79}
+.cs .bb2 .ar:not(.e):not(.s)::after,.cs .key .ar:not(.e):not(.s)::after{border-left-color:#1f4e79}
+.cs .bb2 .ar.s,.cs .key .ar.s{border-top:2px dashed #2e8b3e}
+.cs .bb2 .ar.s::after,.cs .key .ar.s::after{border-left-color:#2e8b3e}
+@media(max-width:760px){.cs .bb2{grid-template-columns:minmax(0,1fr)}
+.cs .bb2 .in li{text-align:left;grid-template-columns:minmax(0,1fr) 44px}}
 </style>
 </head>
 <body>
@@ -810,10 +831,18 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
   <div class="full" id="function">
     <div class="tag rv">Black box and functional model</div>
     <h3 class="rv">Same black box, but the redesign moves work from the user into the device</h3>
-    <div class="bb rv" role="img" aria-label="Black box: human energy, boiled yam and a human hand go in to Pound Food; fufu, the human hand, acoustic energy and a texture signal come out">
-      <ul class="in"><li>Human energy <span class="ar e"></span></li><li>Boiled yam <span class="ar"></span></li><li>Human hand <span class="ar"></span></li></ul>
+    <div class="bb bb2 rv" role="img" aria-label="Black box. In: human energy; boiled yam and hand; a visual check signal. Out: acoustic energy and vibration; fufu and hand; a texture signal.">
+      <div class="side in">
+        <div class="grp"><span class="gl">Energy</span><ul><li>Human energy<small>push or lift</small><span class="ar e"></span></li></ul></div>
+        <div class="grp"><span class="gl">Material</span><ul><li>Boiled yam<span class="ar"></span></li><li>Hand<span class="ar"></span></li></ul></div>
+        <div class="grp"><span class="gl">Signal</span><ul><li>Visual check<small>yam soft and hot</small><span class="ar s"></span></li></ul></div>
+      </div>
       <div class="bbx">Pound food</div>
-      <ul><li><span class="ar"></span> Fufu</li><li><span class="ar"></span> Human hand</li><li><span class="ar e"></span> Acoustic energy</li><li><span class="ar s"></span> Texture signal</li></ul>
+      <div class="side out">
+        <div class="grp"><span class="gl">Energy</span><ul><li><span class="ar e"></span>Acoustic energy<small>pounding noise</small></li><li><span class="ar e"></span>Vibration<small>into the floor</small></li></ul></div>
+        <div class="grp"><span class="gl">Material</span><ul><li><span class="ar"></span>Fufu</li><li><span class="ar"></span>Hand</li></ul></div>
+        <div class="grp"><span class="gl">Signal</span><ul><li><span class="ar s"></span>Texture signal<small>smooth, stretchy dough</small></li></ul></div>
+      </div>
     </div>
     <div class="key rv"><span><span class="ar e" style="width:28px"></span>Energy</span><span><span class="ar" style="width:28px"></span>Material</span><span><span class="ar s" style="width:28px"></span>Signal</span></div>
   </div>
@@ -823,13 +852,12 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
       <button type="button" role="tab" id="fmt-a" aria-selected="false" aria-controls="fm-after" data-f="fm-after" tabindex="-1">After: Fufu Pounder</button>
     </div>
     <div class="fmp" id="fm-before" role="tabpanel" aria-labelledby="fmt-b">
-      <p style="max-width:70ch">The user supplies all the energy. Nothing in the device rotates the food, so a second person has to turn it between strikes (red dashed function).</p>
-      <div class="tw"><figure class="pic fm" style="min-width:640px;max-width:920px"><img loading="lazy" decoding="async" src="a/fs_before.png" alt="Function structure before the redesign, with Rotate Food done by a second person"></figure></div>
+      <p style="max-width:70ch">The user supplies all the energy. Nothing in the mortar and pestle turns the food, so a second person has to do it between strikes (red dashed block). Grey text names the part that does each function.</p>
+      <div class="tw"><figure class="pic fm" style="min-width:820px"><img loading="lazy" decoding="async" src="a/fm_before2.png" alt="Functional model of the traditional mortar and pestle, with Rotate Food done by a second person outside the device"></figure></div>
     </div>
     <div class="fmp" id="fm-after" role="tabpanel" aria-labelledby="fmt-a" hidden>
-      <p style="max-width:70ch">The lever amplifies force, the guide keeps strikes straight, the rubber band stores energy to return the lever, and the string and drive ring turn lever motion into rotation of the bowl. Each color is one physical part.</p>
-      <div class="tw"><figure class="pic fm" style="min-width:720px"><img loading="lazy" decoding="async" src="a/fs_after.png" alt="Function structure after the redesign, color coded by component"></figure></div>
-      <div class="key"><span><i class="sw" style="border-color:#3C9A3C"></i>Handle</span><span><i class="sw" style="border-color:#E8742A"></i>Lever</span><span><i class="sw" style="border-color:#2E6FD0"></i>Guide and stops</span><span><i class="sw" style="border-color:#7A4A23"></i>Pestle</span><span><i class="sw" style="border-color:#8A4FC9"></i>Rubber band</span><span><i class="sw" style="border-color:#D2382A"></i>String and drive ring</span><span><i class="sw" style="border-color:#1A9C9C"></i>Holding pawl</span><span><i class="sw" style="border-color:#7E7E7E"></i>Bowl and base</span></div>
+      <p style="max-width:70ch">The lever amplifies force, the guide sleeve keeps strikes straight, the rubber band stores energy and returns the lever, and the string and drive ring turn lever motion into rotation of the bowl. Orange blocks are the functions the redesign adds.</p>
+      <div class="tw"><figure class="pic fm" style="min-width:1000px"><img loading="lazy" decoding="async" src="a/fm_after2.png" alt="Functional model of the Fufu Pounder, with the functions the redesign adds highlighted"></figure></div>
       <p class="mute small" style="margin-top:10px">New functions after user testing: <b>convert motion to rotation</b> (string and drive ring) and <b>hold food position</b> (holding pawl).</p>
     </div>
   </div>
