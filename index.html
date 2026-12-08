@@ -511,6 +511,13 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
 .cs .bb2 .ar.s::after,.cs .key .ar.s::after{border-left-color:#2e8b3e}
 @media(max-width:760px){.cs .bb2{grid-template-columns:minmax(0,1fr)}
 .cs .bb2 .in li{text-align:left;grid-template-columns:minmax(0,1fr) 44px}}
+.cs .pcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.cs .pc2{background:var(--panel);border-radius:14px;padding:18px}
+.cs .pc2 .tag{color:var(--ordk)}
+.cs .pc2 ul.dl{margin:0;padding-left:18px}
+.cs table.sota td:first-child{width:22%}
+@media(max-width:900px){.cs .pcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cs .pcards{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -730,12 +737,20 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
   </div>
 
   <div class="full">
-    <h4 class="rv">State of the art</h4>
+    <h4 class="rv">What people use today</h4>
     <div class="row3">
       <figure class="rv"><div class="pic cover"><img loading="lazy" decoding="async" src="a/sota1.jpg" alt="Traditional wooden mortar and pestle"></div><figcaption><b>Mortar and pestle.</b> Unchanged for generations. All the effort is the user's.<span class="src">Image: online retail listing.</span></figcaption></figure>
       <figure class="rv" style="--d:.1s"><div class="pic cover"><img loading="lazy" decoding="async" src="a/sota2.jpg" alt="Dhenki foot-operated rice pounder"></div><figcaption><b>Dhenki (South Asia).</b> Proves lever pounding works, but not in a household form.<span class="src">Image: Wikipedia, "Dhenki".</span></figcaption></figure>
       <figure class="rv" style="--d:.2s"><div class="pic cover"><img loading="lazy" decoding="async" src="a/sota3.jpg" alt="Electric fufu machine"></div><figcaption><b>Electric fufu machine.</b> Around $300, needs power, hard to take apart.<span class="src">Image: online retail listing.</span></figcaption></figure>
     </div>
+    <div class="tw rv" style="margin-top:18px"><table class="sota">
+      <thead><tr><th>Tool</th><th>What works</th><th>What doesn't</th></tr></thead>
+      <tbody>
+        <tr><td><b>Mortar and pestle</b></td><td>Real hand pounded taste and texture. No power needed.</td><td>All the effort is the user's. A second person has to turn the dough. Wood chips can get into the food.</td></tr>
+        <tr><td><b>Dhenki</b> (South Asia)</td><td>Proves a lever can do the pounding.</td><td>Made for pounding rice, and not in a household form.</td></tr>
+        <tr><td><b>Electric fufu machine</b></td><td>Fast, with no arm effort.</td><td>Around $300, needs power and is hard to take apart.</td></tr>
+      </tbody>
+    </table></div>
   </div>
 
   <div class="sub flip" id="needs">
@@ -780,16 +795,32 @@ nav.sec a.on{background:var(--whov);color:var(--wacc)}
       <h3>Meet Chidi, who now has to pound alone</h3>
       <p>Chidi is a fictional persona built from the five needs interviews. He grew up pounding yam for a family of seven with his siblings, is proud of the real thing, and would rather spend more time than more effort.</p>
       <div class="pull">"Pound a full family batch alone, at a steady rhythm, in about 20 minutes."<cite>Chidi's goal</cite></div>
-      <p class="mute small"><b>Frustrations:</b> tired arms and back, a pestle that misses or bounces, a mortar that rolls, and wood chips in the food. <b>Scenario:</b> his siblings are out and the yam is getting cold.</p>
     </div>
     <div class="cbox rv left">
       <div class="persona"><img loading="lazy" decoding="async" src="a/persona.jpg" alt="Persona photo for Chidi"><div><h4>Chidi, 24</h4><div class="mute small">Student in Ikeja, Lagos. Single.</div><div class="src">Photo: the author, used as a stand in.</div></div></div>
       <table class="small">
+        <tr><th>Who</th><td>Student who grew up pounding yam for a family of seven</td></tr>
         <tr><th>Values</th><td>Real yam pounded by hand. Instant flour is not the same.</td></tr>
-        <tr><th>Behavior</th><td>Pounds standing, takes turns with siblings, wets the pestle so food does not stick</td></tr>
-        <tr><th>Needs</th><td>Low effort, smooth texture, stable base, safe strikes, about $50</td></tr>
+        <tr><th>Budget</th><td>About $50</td></tr>
       </table>
     </div>
+  </div>
+  <div class="pcards">
+    <div class="pc2 rv"><div class="tag">Goals</div><ul class="dl small">
+      <li>Pound a full family batch alone in about 20 minutes.</li>
+      <li>Get a smooth, stretchy texture with no lumps.</li>
+      <li>Keep the taste of yam pounded by hand.</li></ul></div>
+    <div class="pc2 rv" style="--d:.08s"><div class="tag">Frustrations</div><ul class="dl small">
+      <li>Tired arms and back.</li>
+      <li>The pestle misses, bounces or slips.</li>
+      <li>The mortar rolls or tips.</li>
+      <li>Wood chips in the food.</li></ul></div>
+    <div class="pc2 rv" style="--d:.16s"><div class="tag">Behaviors</div><ul class="dl small">
+      <li>Pounds standing.</li>
+      <li>Takes turns with his siblings.</li>
+      <li>Feeds yam in at intervals.</li>
+      <li>Wets the pestle so food does not stick.</li></ul></div>
+    <div class="pc2 rv" style="--d:.24s"><div class="tag">Scenario</div><p class="small" style="margin:0">His siblings are out, the yam is getting cold, and he has to pound the whole batch alone.</p></div>
   </div>
 
   <div class="full" id="f-takeaways">
